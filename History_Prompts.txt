@@ -1,0 +1,54 @@
+================================================================================
+LỊCH SỬ CÂU LỆNH PROMPT (ITERATIVE PROMPTING) - THIẾT KẾ HỆ THỐNG KARAOKE POS
+================================================================================
+
+[PROMPT 1 - THIẾT LẬP BỐI CẢNH & YÊU CẦU BAN ĐẦU]
+"Chào bạn, tôi đang đóng vai trò là một IT Consultant & System Analyst độc lập. Tôi muốn thiết kế một tài liệu Đặc tả Yêu cầu Phần mềm (SRS - Software Requirements Specification) cho dự án 'Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)'.
+Hệ thống này cần đáp ứng các ràng buộc sau:
+- Có ít nhất 3 phân hệ (Module) cốt lõi.
+- Có ít nhất 3 đối tượng người dùng (Actors) khác nhau.
+Hãy đề xuất các phân hệ và đối tượng người dùng phù hợp nhất để tối ưu hóa quy trình vận hành thực tế của một chuỗi phòng hát karaoke hiện đại."
+
+[PROMPT 2 - XÂY DỰNG CẤU TRÚC SRS & PHẦN GIỚI THIỆU]
+"Đề xuất của bạn về 3 Actors (Khách hàng, Nhân viên/Thu ngân, Quản lý) và 3 Modules (Quản lý phòng/đặt phòng, Gọi món & POS tại phòng, Quản lý kho & Báo cáo) rất hợp lý.
+Bây giờ, hãy viết chi tiết Phần 1: Giới thiệu hệ thống (Mục đích, Phạm vi hệ thống, Định nghĩa và Thuật ngữ) và Phần 2: Mô tả tổng quan hệ thống (Kiến trúc tổng quan, Quy trình nghiệp vụ cốt lõi). Hãy viết theo ngôn ngữ đặc tả kỹ thuật chuyên nghiệp."
+
+[PROMPT 3 - THIẾT KẾ USE CASE DIAGRAM BẰNG MERMAID]
+"Tốt lắm. Hãy chuyển sang Phần 3: Yêu cầu chức năng chi tiết.
+Tôi cần bạn liệt kê tất cả các Use Cases cho từng đối tượng người dùng (Actors). Hãy mô tả chi tiết từng Use Case dưới dạng bảng (bao gồm: Tên Use Case, Actor chính, Mô tả ngắn, Tiền điều kiện, Hậu điều kiện).
+Sau đó, hãy vẽ một sơ đồ Use Case (Use Case Diagram) tổng thể bằng mã Mermaid để mô phỏng trực quan."
+
+[PROMPT 4 - CHỈNH SỬA & LÀM SÂU SẮC USE CASE]
+"Sơ đồ Use Case của bạn rất tốt, nhưng hãy chỉnh sửa lại một chút để sát với thực tế hơn:
+1. Thêm Actor 'Quản lý kho' hoặc tích hợp vai trò kiểm soát tồn kho vào Actor 'Quản lý/Admin'.
+2. Bổ sung thêm Use Case 'Quản lý ca làm việc' và 'Áp dụng mã giảm giá / Tích điểm' cho Nhân viên/Thu ngân.
+3. Bổ sung Use Case 'Đặt món từ xa' cho Khách hàng qua máy tính bảng tại phòng.
+Hãy cập nhật lại mã sơ đồ Mermaid Use Case."
+
+[PROMPT 5 - THIẾT KẾ CƠ SỞ DỮ LIỆU (ERD)]
+"Rất tốt. Bây giờ hãy chuyển sang Phần 4: Thiết kế Cơ sở dữ liệu (Database Design).
+Hãy lập một sơ đồ Quan hệ Thực thể (ERD - Entity Relationship Diagram) bằng mã Mermaid.
+Sơ đồ cần thể hiện mối quan hệ giữa các thực thể cốt lõi như: Chi nhánh (Branch), Phòng (Room), Loại phòng (RoomType), Khách hàng (Customer), Nhân viên (Employee), Đặt phòng (Booking), Hóa đơn (Bill), Dịch vụ/Món ăn (Service), Chi tiết hóa đơn (BillDetail), Ca làm việc (WorkShift)."
+
+[PROMPT 6 - TỐI ƯU HÓA SCHEMA DATABASE & BỔ SUNG RÀNG BUỘC]
+"Hãy tối ưu hóa sơ đồ ERD và chi tiết hóa cấu trúc bảng dữ liệu (Table Schemas):
+1. Bảng Hóa đơn (Bill) cần có mối quan hệ trực tiếp với Đặt phòng (Booking) và Nhân viên (Employee) để theo dõi ai là người lập hóa đơn.
+2. Bảng Chi tiết hóa đơn (BillDetail) cần lưu trữ thuộc tính đơn giá tại thời điểm mua (unit_price) để đề phòng trường hợp giá dịch vụ thay đổi trong tương lai không làm ảnh hưởng đến hóa đơn cũ.
+3. Bảng Phòng (Room) phải có trường trạng thái (status) bao gồm các giá trị: Trống (Available), Đang hát (Occupied), Đang dọn dẹp (Cleaning), Bảo trì (Maintenance).
+Hãy viết chi tiết kiểu dữ liệu (data types), khóa chính (PK), khóa ngoại (FK) và mô tả cho từng trường của các bảng này."
+
+[PROMPT 7 - MÔ TẢ LUỒNG HOẠT ĐỘNG THANH TOÁN (ACTIVITY DIAGRAM)]
+"Quy trình thanh toán (Check-out & Billing) trong quán Karaoke rất phức tạp vì tiền giờ được tính lũy tiến, có thể thay đổi theo khung giờ vàng (giờ cao điểm) và cần kết hợp với tiền dịch vụ đồ ăn uống.
+Hãy vẽ một sơ đồ Hoạt động (Activity Diagram) bằng mã Mermaid để mô tả chi tiết luồng xử lý từ lúc khách hàng yêu cầu check-out, tính tiền phòng, gọi dịch vụ, áp dụng khuyến mãi, lựa chọn phương thức thanh toán cho đến khi in hóa đơn và trừ kho vật tư."
+
+[PROMPT 8 - YÊU CẦU PHI CHỨC NĂNG & QUY TẮC NGHIỆP VỤ]
+"Hãy bổ sung Phần 5: Quy tắc Nghiệp vụ (Business Rules) và Phần 6: Yêu cầu phi chức năng (Non-functional Requirements).
+Trong phần Quy tắc Nghiệp vụ, hãy mô tả chi tiết công thức tính tiền phòng (ví dụ: làm tròn thời gian, phụ thu ngày lễ, giảm giá giờ vàng).
+Trong phần Yêu cầu phi chức năng, hãy tập trung vào tính bảo mật (phân quyền vai trò), hiệu năng hệ thống (phản hồi POS dưới 1 giây), và tính sẵn sàng/mở rộng khi chuỗi karaoke mở thêm chi nhánh mới."
+
+[PROMPT 9 - TỔNG HỢP & HOÀN THIỆN TÀI LIỆU SRS]
+"Hãy tổng hợp toàn bộ các phần trên thành một tài liệu Đặc tả Hệ thống (SRS - Software Requirements Specification) hoàn chỉnh.
+Lưu ý:
+- Không bao gồm các câu giao tiếp thừa của AI ở đầu và cuối phản hồi.
+- Bố cục tài liệu khoa học, sử dụng các tiêu đề chuẩn (Markdown).
+- Đảm bảo các đoạn mã Mermaid chính xác và sẵn sàng để hiển thị."
